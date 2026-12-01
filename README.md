@@ -120,3 +120,18 @@ Utils/              LetterBox、NMS、切片合并、日志、GPU 锁频
 Models/             随仓库提供的线检测模型
 DLL/                lsd_deeplsd.dll
 ```
+
+## 第三方算法
+
+线段模型与后处理移植自以下项目，许可证均为 MIT。版权声明与许可全文见仓库根目录的 `NOTICE`。
+
+- DeepLSD（CVPR 2023）：https://github.com/cvg/DeepLSD
+- HAWPv3：https://github.com/cherubicXN/hawp
+- TEED：https://github.com/xavysp/TEED
+
+`deep_lsd_megadepth.onnx`、`HAWPv3_dynamic.onnx`、`teed_dynamic.onnx` 与 `lsd_deeplsd.dll` 随上述项目的权重和实现提供。
+
+检测、分割和分类的前后处理按 Ultralytics YOLO 的导出格式编写，切片合并按 SAHI 的方式实现。这两类模型由调用方提供，不包含在本仓库中。
+
+- Ultralytics YOLO：https://github.com/ultralytics/ultralytics
+- SAHI：https://github.com/obss/sahi
